@@ -1,0 +1,23 @@
+{
+  "valid_submission": {
+    "name": "John Doe",
+    "email": "johndoe@example.com",
+    "mobile": "1234567890",
+    "city": "New York",
+    "message": "Interested in standard procurement solutions."
+  },
+  "invalid_email_submission": {
+    "name": "Jane Doe",
+    "email": "invalid_email_format",
+    "mobile": "0987654321",
+    "city": "San Francisco",
+    "message": "Testing invalid email formats"
+  },
+  "missing_required_submission": {
+    "name": "",
+    "email": "",
+    "mobile": "",
+    "city": "Dallas",
+    "message": "Testing form field validations"
+  }
+}

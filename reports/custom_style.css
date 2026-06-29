@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Prevent flash of unstyled content */
+body {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  color: #27282c !important;
+  background-color: #f4f5f7 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 2rem !important;
+  color: #191a1c !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  letter-spacing: -0.03em !important;
+}
+
+h1::after {
+  content: "Test Execution & Quality Report";
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6b6c72;
+  margin-top: 6px;
+  letter-spacing: normal;
+}
+
+h2 {
+  display: none !important; /* Hide default h2 headers as we wrap them in custom module headers */
+}
+
+p, th, td, span, div {
+  font-family: 'Inter', sans-serif !important;
+}
+
+p {
+  color: #595a5f !important;
+  line-height: 1.6 !important;
+}
+
+/* Links */
+a {
+  color: #087cfa !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  transition: color 0.15s ease-in-out !important;
+}
+a:hover {
+  color: #065ec0 !important;
+  text-decoration: underline !important;
+}
+
+/* Sidebar Layout Container */
+#dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Panel - YouTrack Theme */
+#sidebar-panel {
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #e1e4e8;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+}
+
+#sidebar-panel.collapsed {
+  width: 68px;
+}
+
+#sidebar-header {
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f3f5;
+  height: 64px;
+  box-sizing: border-box;
+}
+
+#sidebar-logo {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #191a1c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#sidebar-panel.collapsed #sidebar-logo-text {
+  display: none;
+}
+
+/* Sidebar Toggle Collapse Button */
+.toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  color: #595a5f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.toggle-btn:hover {
+  background-color: #f1f3f5;
+  color: #191a1c;
+}
+
+#sidebar-menu {
+  list-style: none;
+  padding: 16px 8px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  color: #595a5f;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.menu-item:hover {
+  background-color: #f4f5f7;
+  color: #191a1c;
+}
+
+.menu-item.active {
+  background-color: rgba(8, 124, 250, 0.08) !important;
+  color: #087cfa !important;
+}
+
+#sidebar-panel.collapsed .menu-text {
+  display: none;
+}
+
+#sidebar-panel.collapsed .menu-item {
+  justify-content: center;
+  padding: 12px;
+}
+
+/* Main Content Area */
+#main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 32px 40px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #f4f5f7;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+#sidebar-panel.collapsed + #main-content {
+  margin-left: 68px;
+}
+
+/* Module Containers (Separated Modules) */
+.report-module {
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.module-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #191a1c;
+  margin-top: 0;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #f1f3f5;
+  padding-bottom: 12px;
+}
+
+/* Environment Info Table inside module */
+#environment {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Summary Grid - separating summary and charts */
+.summary-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .summary-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary {
+  margin-bottom: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Chart Widget Styling */
+.chart-box {
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.chart-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #595a5f;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chart-svg-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.donut-chart {
+  transform: rotate(-90deg);
+}
+
+.donut-segment {
+  transition: stroke-dasharray 0.3s ease, stroke-dashoffset 0.3s ease;
+}
+
+.chart-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-percentage {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #191a1c;
+  line-height: 1;
+}
+
+.chart-sublabel {
+  font-size: 0.75rem;
+  color: #6b6c72;
+  margin-top: 3px;
+}
+
+/* Test Results Table inside module */
+#results-table {
+  width: 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.controls {
+  margin-bottom: 16px !important;
+}
+
+/* Environment Info Table Rows */
+#environment td {
+  padding: 12px 18px !important;
+  border-bottom: 1px solid #f1f3f5 !important;
+  vertical-align: middle !important;
+  color: #27282c !important;
+}
+
+#environment tr:last-child td {
+  border-bottom: none !important;
+}
+
+#environment tr:nth-child(odd) {
+  background-color: #fcfcfd !important;
+}
+
+#environment tr:hover {
+  background-color: #f7f9fa !important;
+}
+
+/* Test Results Table Cells */
+#results-table th {
+  background-color: #f7f9fa !important;
+  color: #595a5f !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 1px solid #e1e4e8 !important;
+  padding: 14px 20px !important;
+}
+
+#results-table td {
+  padding: 14px 20px !important;
+  border-bottom: 1px solid #f1f3f5 !important;
+  color: #27282c !important;
+  vertical-align: middle !important;
+}
+
+#results-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+#results-table tr:hover {
+  background-color: #fcfcfd !important;
+}
+
+/* JetBrains Signature Badges for test results */
+span.passed,
+span.failed,
+span.skipped,
+span.error,
+span.xfailed,
+span.xpassed,
+span.rerun {
+  padding: 5px 12px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  display: inline-block !important;
+  border: 1px solid transparent !important;
+}
+
+span.passed {
+  background-color: #e6f6f0 !important;
+  color: #13aa6c !important;
+  border-color: rgba(19, 170, 108, 0.2) !important;
+}
+
+span.failed, span.error {
+  background-color: #fff0f3 !important;
+  color: #e52243 !important;
+  border-color: rgba(229, 34, 67, 0.2) !important;
+}
+
+span.skipped, span.xfailed, span.rerun {
+  background-color: #fff7eb !important;
+  color: #d97706 !important;
+  border-color: rgba(217, 119, 6, 0.2) !important;
+}
+
+span.xpassed {
+  background-color: #ebf5ff !important;
+  color: #087cfa !important;
+  border-color: rgba(8, 124, 250, 0.2) !important;
+}
+
+/* Color table columns text to match status */
+.passed .col-result {
+  color: #13aa6c !important;
+  font-weight: 600 !important;
+}
+.failed .col-result, .error .col-result {
+  color: #e52243 !important;
+  font-weight: 600 !important;
+}
+.skipped .col-result {
+  color: #d97706 !important;
+  font-weight: 600 !important;
+}
+
+/* Logs and traceback box (IntelliJ Dark Editor style) */
+.logwrapper {
+  background-color: #191a1d !important;
+  border: 1px solid #282a2e !important;
+  border-radius: 6px !important;
+  margin: 16px 0 !important;
+  max-height: 350px !important;
+  padding: 16px !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.15) !important;
+}
+.logwrapper .log {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #a9b7c6 !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.logwrapper .logexpander {
+  background-color: #2b2b2b !important;
+  border: 1px solid #3c3f41 !important;
+  color: #a9b7c6 !important;
+  font-weight: 600 !important;
+  font-size: 12px;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  transition: all 0.2s ease !important;
+}
+.logwrapper .logexpander:hover {
+  background-color: #323232 !important;
+  color: #ffffff !important;
+  border-color: #4b4b4b !important;
+}
+
+/* Custom Screenshot Containers and Image styling */
+.extraHTML {
+  margin: 18px 0 !important;
+  padding: 16px !important;
+  background: #fcfcfd !important;
+  border: 1px solid #e1e4e8 !important;
+  border-radius: 6px !important;
+}
+
+.extraHTML strong {
+  font-weight: 600 !important;
+  color: #191a1c !important;
+}
+
+.extraHTML img {
+  border-radius: 4px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.extraHTML img:hover {
+  transform: scale(1.02) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
