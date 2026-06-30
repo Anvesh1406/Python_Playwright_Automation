@@ -15,7 +15,7 @@ def load_contact_test_data():
 
 @pytest.mark.smoke
 def test_contact_form_validation_errors(page, base_url):
-    logger.info("Running Smoke Test: Contact form validations")
+    logger.info("Running Smoke Test: Atlassian Enterprise Contact form validations")
     contact_data = load_contact_test_data()
     
     contact = ContactPage(page, base_url)
@@ -24,23 +24,30 @@ def test_contact_form_validation_errors(page, base_url):
     # Attempt to submit empty form to trigger validation errors
     missing_data = contact_data["missing_required_submission"]
     contact.fill_form(
-        name=missing_data["name"],
+        first_name=missing_data["firstName"],
+        last_name=missing_data["lastName"],
         email=missing_data["email"],
-        mobile=missing_data["mobile"],
-        city=missing_data["city"],
-        message=missing_data["message"]
+        company=missing_data["company"],
+        job_title=missing_data["title"],
+        description=missing_data["description"]
     )
     contact.submit_form()
     
-    # Verify validation messages for required fields
-    name_error = contact.get_field_error_message(ContactLocators.REQUIRED_NAME_ERROR)
-    email_error = contact.get_field_error_message(ContactLocators.REQUIRED_EMAIL_ERROR)
-    mobile_error = contact.get_field_error_message(ContactLocators.REQUIRED_MOBILE_ERROR)
+    # Verify validation messages for required fields are displayed
+    first_name_err = contact.get_field_error_message(ContactLocators.REQUIRED_FIRST_NAME_ERROR)
+    last_name_err = contact.get_field_error_message(ContactLocators.REQUIRED_LAST_NAME_ERROR)
+    email_err = contact.get_field_error_message(ContactLocators.REQUIRED_EMAIL_ERROR)
+    company_err = contact.get_field_error_message(ContactLocators.REQUIRED_COMPANY_ERROR)
+    title_err = contact.get_field_error_message(ContactLocators.REQUIRED_TITLE_ERROR)
     
-    logger.info(f"Verified Name Validation Message: '{name_error}'")
-    logger.info(f"Verified Email Validation Message: '{email_error}'")
-    logger.info(f"Verified Mobile Validation Message: '{mobile_error}'")
+    logger.info(f"First Name error text: '{first_name_err}'")
+    logger.info(f"Last Name error text: '{last_name_err}'")
+    logger.info(f"Email error text: '{email_err}'")
+    logger.info(f"Company error text: '{company_err}'")
+    logger.info(f"Job Title error text: '{title_err}'")
     
-    assert "required" in name_error.lower()
-    assert "required" in email_error.lower()
-    assert "required" in mobile_error.lower()
+    assert "required" in first_name_err.lower()
+    assert "required" in last_name_err.lower()
+    assert "required" in email_err.lower() or "valid" in email_err.lower()
+    assert "required" in company_err.lower()
+    assert "required" in title_err.lower()

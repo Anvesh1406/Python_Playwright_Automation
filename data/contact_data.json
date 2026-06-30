@@ -1,23 +1,26 @@
 {
   "valid_submission": {
-    "name": "John Doe",
+    "firstName": "John",
+    "lastName": "Doe",
     "email": "johndoe@example.com",
-    "mobile": "1234567890",
-    "city": "New York",
-    "message": "Interested in standard procurement solutions."
+    "company": "Example Company",
+    "title": "Software Engineer",
+    "description": "Interested in Jira Enterprise Solutions."
   },
   "invalid_email_submission": {
-    "name": "Jane Doe",
+    "firstName": "Jane",
+    "lastName": "Doe",
     "email": "invalid_email_format",
-    "mobile": "0987654321",
-    "city": "San Francisco",
-    "message": "Testing invalid email formats"
+    "company": "Another Company",
+    "title": "Manager",
+    "description": "Testing invalid email formats"
   },
   "missing_required_submission": {
-    "name": "",
+    "firstName": "",
+    "lastName": "",
     "email": "",
-    "mobile": "",
-    "city": "Dallas",
-    "message": "Testing form field validations"
+    "company": "",
+    "title": "",
+    "description": "Testing form field validations"
   }
 }

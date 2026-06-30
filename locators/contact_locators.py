@@ -1,16 +1,19 @@
 class ContactLocators:
-    # Contact Form 1 / 2 / 3 (WPForms with ID 933)
-    FORM_CONTAINER = "form#wpforms-form-933"
-    FULL_NAME_INPUT = "#wpforms-933-field_4"
-    EMAIL_INPUT = "#wpforms-933-field_2"
-    MOBILE_INPUT = "#wpforms-933-field_3"
-    CITY_INPUT = "#wpforms-933-field_10"
-    MESSAGE_INPUT = "#wpforms-933-field_18"
-    SUBMIT_BUTTON = "button[type='submit'][id='wpforms-submit-933'], #wpforms-submit-933"
+    # Contact Form for Atlassian Enterprise Sales page
+    FORM_CONTAINER = "form:has(input[name='email'])"
+    FIRST_NAME_INPUT = "input[name='firstName']"
+    LAST_NAME_INPUT = "input[name='lastName']"
+    EMAIL_INPUT = "input[name='email']"
+    COMPANY_INPUT = "input[name='company']"
+    TITLE_INPUT = "input[name='title']"
+    MESSAGE_INPUT = "textarea[name='opportunity_Description__c']"
+    SUBMIT_BUTTON = "button:has-text('Submit')"
     
     # Success/Error Messages
-    SUCCESS_CONFIRMATION = ".wpforms-confirmation-container-full"
-    FIELD_ERROR = ".wpforms-error"
-    REQUIRED_NAME_ERROR = "#wpforms-93453-field_4-error"
-    REQUIRED_EMAIL_ERROR = "#wpforms-933-field_2-error"
-    REQUIRED_MOBILE_ERROR = "#wpforms-933-field_3-error"
+    SUCCESS_CONFIRMATION = "h1:has-text('Thank you'), h2:has-text('Thank you'), div:has-text('Thank you')"
+    FIELD_ERROR = "div.errorMessage"
+    REQUIRED_FIRST_NAME_ERROR = "[id^='firstName-'][id$='-error']"
+    REQUIRED_LAST_NAME_ERROR = "[id^='lastName-'][id$='-error']"
+    REQUIRED_EMAIL_ERROR = "[id^='email-'][id$='-error']"
+    REQUIRED_COMPANY_ERROR = "[id^='company-'][id$='-error']"
+    REQUIRED_TITLE_ERROR = "[id^='title-'][id$='-error']"

@@ -15,11 +15,11 @@ class FooterComponent:
 
     def click_privacy_policy(self):
         logger.info("Clicking Privacy Policy footer link")
-        self.page.locator(MenuLocators.FOOTER_PRIVACY).click()
+        self.page.locator(MenuLocators.FOOTER_PRIVACY).first.click()
 
     def click_terms_and_conditions(self):
         logger.info("Clicking Terms and Conditions footer link")
-        self.page.locator(MenuLocators.FOOTER_TERMS).click()
+        self.page.locator(MenuLocators.FOOTER_TERMS).first.click()
 
     def get_copyright_text(self):
         logger.info("Reading copyright statement text from footer")

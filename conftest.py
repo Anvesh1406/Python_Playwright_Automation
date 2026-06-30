@@ -8,7 +8,11 @@ logger = get_logger(__name__)
 
 @pytest.fixture(scope="session")
 def base_url():
-    return "https://ient.io"
+    return "https://www.atlassian.com"
+
+@pytest.fixture(scope="session")
+def browser_channel():
+    return "chrome"
 
 @pytest.fixture(autouse=True)
 def log_test_lifecycle(request):

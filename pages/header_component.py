@@ -1,6 +1,5 @@
 from locators.menu_locators import MenuLocators
 from utils.logger import get_logger
-from utils.wait_utils import wait_for_element_visible
 
 logger = get_logger(__name__)
 
@@ -20,30 +19,30 @@ class HeaderComponent:
 
     def navigate_to_platform(self):
         logger.info("Navigating to Platform page via header link")
-        self.page.locator(MenuLocators.NAV_PLATFORM).click()
+        self.page.locator(MenuLocators.NAV_PLATFORM).first.click()
 
     def navigate_to_pricing(self):
         logger.info("Navigating to Pricing page via header link")
-        self.page.locator(MenuLocators.NAV_PRICING).click()
+        self.page.locator(MenuLocators.NAV_PRICING).first.click()
 
-    def navigate_to_customer_stories(self):
-        logger.info("Navigating to Customer Stories via header link")
-        self.page.locator(MenuLocators.NAV_CUSTOMER_STORIES).click()
+    def navigate_to_templates(self):
+        logger.info("Navigating to Templates via header link")
+        self.page.locator(MenuLocators.NAV_TEMPLATES).first.click()
 
-    def navigate_to_blogs(self):
-        logger.info("Navigating to Blogs via header link")
-        self.page.locator(MenuLocators.NAV_BLOGS).click()
+    def navigate_to_guides(self):
+        logger.info("Navigating to Guides via header link")
+        self.page.locator(MenuLocators.NAV_GUIDES).first.click()
 
     def navigate_to_contact_us(self):
         logger.info("Navigating to Contact Us via header link")
-        self.page.locator(MenuLocators.NAV_CONTACT_US).click()
+        self.page.locator(MenuLocators.NAV_CONTACT_US).first.click()
 
     def hover_solutions_dropdown(self):
         logger.info("Hovering on Solutions dropdown menu")
-        self.page.locator(MenuLocators.NAV_SOLUTIONS).hover()
+        self.page.locator(MenuLocators.NAV_SOLUTIONS).first.hover()
         self.page.wait_for_timeout(500) # Small pause for transitions
 
     def click_solutions_sub_menu(self, selector):
         self.hover_solutions_dropdown()
         logger.info(f"Clicking sub-menu solution selector: {selector}")
-        self.page.locator(selector).click()
+        self.page.locator(selector).first.click()
